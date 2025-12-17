@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LUXE HONEY | 黄金の一滴、至高の休息</title>
+  <style>
+    :root {
+      --bg: #050507;
+      --panel: #0d0d12;
+      --text: #f2f2f6;
+      --muted: rgba(242, 242, 246, .6);
+      --gold: #e6b422; /* より鮮やかなハニーゴールド */
+      --gold-deep: #b78b3a;
+      --gold-glow: rgba(230, 180, 34, 0.4);
+      --line: rgba(255, 255, 255, .08);
+      --max: 1100px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: "Times New Roman", "YuMincho", "Hiragino Mincho ProN", serif;
+      overflow-x: hidden; line-height: 1.6;
+    }
+
+    /* ミツバチ・カーソル */
+    #bee-cursor {
+      position: fixed; width: 30px; height: 30px;
+      pointer-events: none; z-index: 10000;
+      transition: transform 0.1s ease-out;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; filter: drop-shadow(0 0 5px var(--gold));
+    }
+    .wing {
+      animation: flap 0.1s infinite alternate;
+      display: inline-block;
+    }
+    @keyframes flap { from { transform: rotate(10deg); } to { transform: rotate(-30deg); } }
+
+    /* 極端な蜜の滴り (Honey Dripping) */
+    .drip-container {
+      position: absolute; inset: 0; pointer-events: none; z-index: 2;
+    }
+    .drip {
+      position: absolute; top: -20px; width: 6px;
+      background: linear-gradient(to bottom, var(--gold), var(--gold-deep), transparent);
+      border-radius: 0 0 20px 20px;
+      animation: drip-move 12s infinite cubic-bezier(0.45, 0.05, 0.55, 0.95);
+      filter: blur(1px);
+    }
+    .drip::after {
+      content: ''; position: absolute; bottom: 0; left: 50%;
+      width: 14px; height: 20px; background: var(--gold);
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      transform: translateX(-50%);
+      box-shadow: 0 5px 15px var(--gold-glow);
+    }
+    @keyframes drip-move {
+      0% { height: 0; opacity: 0; }
+      20% { opacity: 1; }
+      80% { height: 80vh; opacity: 1; }
+      100% { height: 100vh; opacity: 0; }
+    }
+
+    /* 共通レイアウト */
+    .container { width: min(var(--max), 90%); margin: 0 auto; }
+    section { padding: 120px 0; position: relative; }
+    .reveal { opacity: 0; transform: translateY(40px); transition: 1.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* Header */
+    nav {
+      position: fixed; top: 0; width: 100%; padding: 25px 0; z-index: 100;
+      background: linear-gradient(to bottom, var(--bg), transparent);
+    }
+    .nav-content { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 20px; font-weight: bold; letter-spacing: 3px; color: var(--gold); }
+
+    /* Hero */
+    .hero {
+      height: 100vh; display: flex; align-items: center; justify-content: center;
+      text-align: center; overflow: hidden;
+    }
+    .hero h1 {
+      font-size: clamp(40px, 8vw, 90px); line-height: 1.1; margin: 0;
+      background: linear-gradient(to bottom, #fff, var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    /* Philosophy & Mission */
+    .glass-card {
+      background: rgba(255,255,255,0.03); border: 1px solid var(--line);
+      padding: 60px; border-radius: 40px; backdrop-filter: blur(10px);
+    }
+    .mission-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+
+    /* Products lineup */
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+    .product-card {
+      background: var(--panel); border: 1px solid var(--line); padding: 40px;
+      border-radius: 30px; transition: 0.5s; position: relative; overflow: hidden;
+    }
+    .product-card:hover { border-color: var(--gold); transform: translateY(-10px); }
+    .product-card::before {
+      content: '滴'; position: absolute; right: -20px; bottom: -20px;
+      font-size: 150px; opacity: 0.03; color: var(--gold);
+    }
+
+    /* Form */
+    input, textarea {
+      width: 100%; background: rgba(255,255,255,0.05); border: 1px solid var(--line);
+      padding: 15px; border-radius: 10px; color: #fff; margin-bottom: 20px;
+    }
+    .btn {
+      background: var(--gold); color: #000; padding: 15px 40px; border-radius: 999px;
+      font-weight: bold; border: none; cursor: pointer; transition: 0.3s;
+    }
+    .btn:hover { background: #fff; transform: scale(1.05); }
+
+    @media (max-width: 768px) { .mission-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <div id="bee-cursor">
+    <span class="wing">🐝</span>
+  </div>
+
+  <nav>
+    <div class="container nav-content">
+      <div class="logo">LUXE HONEY</div>
+      <div style="display: flex; gap: 30px; font-size: 12px; letter-spacing: 1px;">
+        <a href="#philosophy">PHILOSOPHY</a>
+        <a href="#lineup">LINEUP</a>
+        <a href="#contact">CONTACT</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="drip-container" id="drip-box"></div>
+    <div class="container">
+      <div class="reveal">
+        <p style="letter-spacing: 5px; color: var(--gold);">PREMIUM RAW EXTRACT</p>
+        <h1>時間を、<br>濃縮する。</h1>
+        <p style="margin-top: 30px; color: var(--muted);">
+          蜜蜂が一生をかけて集める、わずかティースプーン一杯の奇跡。<br>
+          その一滴を、あなたの感性を呼び覚ます儀式へと変える。
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <section id="philosophy">
+    <div class="container">
+      <div class="mission-grid">
+        <div class="reveal">
+          <h2 style="font-size: 40px; color: var(--gold);">Philosophy</h2>
+          <p>私たちの哲学は「不純物の排除」ではありません。「生命の複雑性の肯定」です。加熱せず、混ぜず、ただ自然が描いた香りのグラデーションをそのまま瓶に閉じ込めること。それが、真の贅沢だと信じています。</p>
+        </div>
+        <div class="glass-card reveal">
+          <h3 style="color: var(--gold);">Our Mission</h3>
+          <p>1. 養蜂家との直接対話による最高品質の維持</p>
+          <p>2. 生態系を守り、蜜蜂の持続可能な環境を創造する</p>
+          <p>3. 蜂蜜を「調味料」から「体験」へと昇華させる</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="lineup" style="background: rgba(216, 177, 91, 0.02);">
+    <div class="container">
+      <h2 class="reveal" style="text-align: center; font-size: 40px; margin-bottom: 80px;">The 5 Elements</h2>
+      <div class="product-grid">
+        <div class="product-card reveal">
+          <h3>01. Ethereal White</h3>
+          <p style="font-size: 14px; color: var(--muted);">標高2000mの白銀の世界から。シルクのように滑らかな口溶け。</p>
+          <p style="font-weight: bold; color: var(--gold);">¥5,400</p>
+        </div>
+        <div class="product-card reveal" style="transition-delay: 0.1s;">
+          <h3>02. Midnight Oak</h3>
+          <p style="font-size: 14px; color: var(--muted);">深い森の奥、樹液を思わせる重厚なコク。ワインやチーズと共に。</p>
+          <p style="font-weight: bold; color: var(--gold);">¥6,200</p>
+        </div>
+        <div class="product-card reveal" style="transition-delay: 0.2s;">
+          <h3>03. Rose Nectar</h3>
+          <p style="font-size: 14px; color: var(--muted);">一瓶に千の花の記憶。蓋を開けた瞬間に広がる圧倒的な芳香。</p>
+          <p style="font-weight: bold; color: var(--gold);">¥7,800</p>
+        </div>
+        <div class="product-card reveal" style="transition-delay: 0.3s;">
+          <h3>04. Citrus Cloud</h3>
+          <p style="font-size: 14px; color: var(--muted);">地中海の風を感じる、爽快な酸味と余韻。リフレッシュの一匙に。</p>
+          <p style="font-weight: bold; color: var(--gold);">¥4,900</p>
+        </div>
+        <div class="product-card reveal" style="transition-delay: 0.4s;">
+          <h3>05. Black Spiced</h3>
+          <p style="font-size: 14px; color: var(--muted);">野生の力強さ。スパイスのような刺激が残る、最も希少な野生蜜。</p>
+          <p style="font-weight: bold; color: var(--gold);">¥8,500</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="glass-card reveal" style="max-width: 700px; margin: 0 auto;">
+        <h2 style="text-align: center; color: var(--gold);">Contact</h2>
+        <form>
+          <input type="text" placeholder="お名前" required>
+          <input type="email" placeholder="メールアドレス" required>
+          <textarea rows="5" placeholder="メッセージ"></textarea>
+          <div style="text-align: center;">
+            <button type="submit" class="btn">メッセージを送る</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer style="padding: 40px; text-align: center; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted);">
+    &copy; 2025 LUXE HONEY - The Liquid Gold Experience.
+  </footer>
+
+  <script>
+    // 蜜の滴りを生成
+    const dripBox = document.getElementById('drip-box');
+    function createDrip() {
+      const drip = document.createElement('div');
+      drip.className = 'drip';
+      drip.style.left = Math.random() * 100 + '%';
+      drip.style.width = (Math.random() * 6 + 2) + 'px';
+      drip.style.animationDuration = (Math.random() * 5 + 7) + 's';
+      drip.style.animationDelay = (Math.random() * 5) + 's';
+      dripBox.appendChild(drip);
+    }
+    for(let i=0; i<15; i++) createDrip();
+
+    // ミツバチ・カーソル
+    const bee = document.getElementById('bee-cursor');
+    let mx = 0, my = 0, cx = 0, cy = 0;
+    
+    document.addEventListener('mousemove', (e) => {
+      mx = e.clientX;
+      my = e.clientY;
+    });
+
+    function loop() {
+      // 粘り気のある追従
+      cx += (mx - cx) * 0.06;
+      cy += (my - cy) * 0.06;
+      // わずかにランダムな揺れ（ホバリング感）
+      const rx = Math.sin(Date.now() / 200) * 5;
+      const ry = Math.cos(Date.now() / 300) * 5;
+      
+      bee.style.transform = `translate(${cx + rx - 15}px, ${cy + ry - 15}px)`;
+      requestAnimationFrame(loop);
+    }
+    loop();
+
+    // スクロールリビール
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  </script>
+</body>
+</html>
